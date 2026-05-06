@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EduPredict — Student Performance Predictor</title>
+  <meta name="description" content="Predict your academic performance and get a personalised study timetable based on your subject marks." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="bg-orb orb-1"></div>
+  <div class="bg-orb orb-2"></div>
+  <div class="bg-orb orb-3"></div>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="logo">
+        <div class="logo-icon">
+          <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="16" cy="16" r="16" fill="url(#logoGrad)"/>
+            <path d="M8 22L12 10L16 18L20 13L24 22" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="24" cy="10" r="2" fill="white" opacity="0.8"/>
+            <defs>
+              <linearGradient id="logoGrad" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#6366f1"/><stop offset="1" stop-color="#a855f7"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <span class="logo-text">EduPredict</span>
+      </div>
+      <div class="header-badge">AI-Powered</div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-eyebrow"><span class="pulse-dot"></span> Intelligent Academic Analysis</div>
+      <h1 class="hero-title">Predict Your <span class="gradient-text">Academic Performance</span></h1>
+      <p class="hero-subtitle">Enter your study habits and subject marks to get an AI-powered score prediction, personalised tips, and a smart study timetable.</p>
+      <div class="hero-stats">
+        <div class="stat-chip"><span class="stat-num">94%</span><span class="stat-label">Accuracy</span></div>
+        <div class="stat-chip"><span class="stat-num">Multi</span><span class="stat-label">Subject</span></div>
+        <div class="stat-chip"><span class="stat-num">Instant</span><span class="stat-label">Timetable</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Step Indicator -->
+  <div class="step-indicator-wrap">
+    <div class="step-indicator">
+      <div class="step active" id="stepDot1">
+        <div class="step-dot">1</div>
+        <span class="step-label">Study Profile</span>
+      </div>
+      <div class="step-line" id="stepLine1"></div>
+      <div class="step" id="stepDot2">
+        <div class="step-dot">2</div>
+        <span class="step-label">Subject Marks</span>
+      </div>
+      <div class="step-line" id="stepLine2"></div>
+      <div class="step" id="stepDot3">
+        <div class="step-dot">3</div>
+        <span class="step-label">Results</span>
+      </div>
+    </div>
+  </div>
+
+  <main class="main-container">
+
+    <!-- ── STEP 1: General Info ── -->
+    <div class="card form-card" id="step1Card">
+      <div class="card-header">
+        <div class="card-title-group">
+          <h2 class="card-title">Step 1 — Your Study Profile</h2>
+          <p class="card-subtitle">Fill in your general academic habits</p>
+        </div>
+        <button class="btn-reset" id="resetBtn">
+          <svg viewBox="0 0 20 20" fill="none" width="16" height="16">
+            <path d="M4 10a6 6 0 1 0 1.5-3.9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M4 5v5h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          Reset
+        </button>
+      </div>
+
+      <div class="form-grid">
+
+        <div class="form-group">
+          <label class="form-label" for="studyHours"><span class="label-icon">📚</span> Daily Study Hours</label>
+          <div class="num-input-wrapper">
+            <input type="number" id="studyHours" min="0" max="12" step="0.5" value="4" class="num-input" placeholder="e.g. 6" />
+            <span class="num-unit">hrs</span>
+          </div>
+          <span class="input-hint">0 – 12 hours</span>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="attendance"><span class="label-icon">🏫</span> Attendance Percentage</label>
+          <div class="num-input-wrapper">
+            <input type="number" id="attendance" min="0" max="100" step="1" value="75" class="num-input" placeholder="e.g. 80" />
+            <span class="num-unit">%</span>
+          </div>
+          <span class="input-hint">0 – 100 %</span>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="sleepHours"><span class="label-icon">😴</span> Average Sleep Hours</label>
+          <div class="num-input-wrapper">
+            <input type="number" id="sleepHours" min="3" max="10" step="0.5" value="7" class="num-input" placeholder="e.g. 7" />
+            <span class="num-unit">hrs</span>
+          </div>
+          <span class="input-hint">3 – 10 hours</span>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="practicePapers"><span class="label-icon">📝</span> Practice Papers Solved</label>
+          <div class="num-input-wrapper">
+            <input type="number" id="practicePapers" min="0" max="20" step="1" value="5" class="num-input" placeholder="e.g. 8" />
+            <span class="num-unit">papers</span>
+          </div>
+          <span class="input-hint">0 – 20 papers</span>
+        </div>
+
+        <div class="form-group select-group">
+          <label class="form-label" for="extracurricular"><span class="label-icon">🎯</span> Extracurricular Activities</label>
+          <div class="select-wrapper">
+            <select id="extracurricular" class="form-select">
+              <option value="none">None</option>
+              <option value="low" selected>1–2 Activities (Low)</option>
+              <option value="moderate">3–4 Activities (Moderate)</option>
+              <option value="high">5+ Activities (High)</option>
+            </select>
+            <div class="select-arrow">▾</div>
+          </div>
+        </div>
+
+      </div>
+
+      <button class="btn-predict" id="nextBtn">
+        <span class="btn-text">Next — Add Subject Marks</span>
+        <span class="btn-icon">
+          <svg viewBox="0 0 20 20" fill="none" width="20" height="20">
+            <path d="M4 10h12M12 6l4 4-4 4" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+      </button>
+    </div>
+
+    <!-- ── STEP 2: Subjects ── -->
+    <div class="card form-card" id="step2Card" style="display:none;">
+      <div class="card-header">
+        <div class="card-title-group">
+          <h2 class="card-title">Step 2 — Subject Marks</h2>
+          <p class="card-subtitle">Enter each subject name and your previous marks</p>
+        </div>
+        <button class="btn-back" id="backBtn">
+          <svg viewBox="0 0 20 20" fill="none" width="16" height="16">
+            <path d="M16 10H4M8 14l-4-4 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          Back
+        </button>
+      </div>
+
+      <!-- Subject Count -->
+      <div class="subject-count-row">
+        <label class="form-label" for="subjectCount"><span class="label-icon">🎓</span> How many subjects do you have?</label>
+        <div class="count-control">
+          <button class="count-btn" id="countMinus">−</button>
+          <div class="num-input-wrapper count-wrapper">
+            <input type="number" id="subjectCount" min="1" max="10" value="3" class="num-input count-input" />
+          </div>
+          <button class="count-btn" id="countPlus">+</button>
+        </div>
+      </div>
+
+      <!-- Dynamic Subject Fields -->
+      <div class="subject-grid" id="subjectGrid"></div>
+
+      <button class="btn-predict" id="predictBtn">
+        <span class="btn-text">✨ Predict My Performance</span>
+        <span class="btn-icon">
+          <svg viewBox="0 0 20 20" fill="none" width="20" height="20">
+            <path d="M4 10h12M12 6l4 4-4 4" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+      </button>
+    </div>
+
+    <!-- ── STEP 3: Results ── -->
+    <div class="results-section" id="resultsSection">
+
+      <!-- Score Card -->
+      <div class="card result-card" id="resultCard">
+        <div class="result-header">
+          <div class="result-title-group">
+            <h2 class="result-title">Predicted Score</h2>
+            <p class="result-subtitle" id="gradeLabel">Calculating...</p>
+          </div>
+          <div class="grade-badge" id="gradeBadge">–</div>
+        </div>
+
+        <div class="score-display">
+          <div class="score-ring-container">
+            <svg class="score-ring" viewBox="0 0 200 200" id="scoreRingSvg">
+              <circle cx="100" cy="100" r="80" class="ring-track" />
+              <circle cx="100" cy="100" r="80" class="ring-fill" id="ringFill" />
+            </svg>
+            <div class="score-center">
+              <div class="score-number" id="scoreNumber">--</div>
+              <div class="score-label">out of 100</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="performance-bars">
+          <h3 class="bars-title">Factor Contribution</h3>
+          <div class="bar-list" id="barList"></div>
+        </div>
+      </div>
+
+      <!-- Right Panel -->
+      <div class="right-panel">
+
+        <!-- Subject Performance Card -->
+        <div class="card insights-card" id="subjectCard">
+          <h2 class="card-title insights-title"><span>📊</span> Subject Performance</h2>
+          <div id="subjectBars"></div>
+        </div>
+
+        <!-- Timetable Card -->
+        <div class="card timetable-card" id="timetableCard">
+          <h2 class="card-title insights-title"><span>📅</span> Personalised Study Timetable</h2>
+          <p class="card-subtitle" style="margin-bottom:1.2rem;">Subjects with lower marks get priority focus time each day</p>
+          <div id="timetableGrid"></div>
+        </div>
+
+        <!-- AI Insights Card -->
+        <div class="card insights-card">
+          <h2 class="card-title insights-title"><span>🔍</span> AI Insights</h2>
+          <div class="insights-list" id="insightsList"></div>
+          <div class="tips-section">
+            <h3 class="tips-title"><span>💡</span> Improvement Tips</h3>
+            <div class="tips-list" id="tipsList"></div>
+          </div>
+          <div class="comparison-section">
+            <h3 class="comparison-title">📈 Score Trend Projection</h3>
+            <canvas id="trendChart" class="trend-canvas"></canvas>
+          </div>
+        </div>
+
+      </div><!-- end right-panel -->
+    </div><!-- end results-section -->
+
+  </main>
+
+  <footer class="footer">
+    <p>EduPredict &copy; 2026 — Powered by Predictive Analytics</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
